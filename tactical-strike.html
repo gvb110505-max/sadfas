@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>스트라이크 프로토콜 - 모바일 3D 슈팅</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="stylesheet" href="assets/tactical-strike.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <div id="crosshair"><i></i></div>
+  <div id="health"><div class="bar"><i id="hpBar"></i></div><b id="hpText">100</b></div>
+  <div id="round"><b id="roundText">ROUND 1</b><div id="killText">킬 0</div></div>
+  <div id="feed"></div>
+  <div id="ammo"><span id="ammoNow">30</span> / <small>30</small></div>
+  <div id="hurt"></div>
+  <div id="banner"></div>
+
+  <div id="look"></div>
+  <div id="stick"><i id="knob"></i></div>
+  <button id="fire" class="action">FIRE</button>
+  <button id="ability" class="action"><span>Q</span><span id="cooldown"></span></button>
+  <button id="reload" class="action">R</button>
+
+  <div id="menu" class="overlay">
+    <div class="title">스트라이크 프로토콜</div>
+    <div class="subtitle">요원을 선택하고 봇을 전멸시키세요 · 조이스틱으로 이동, 화면 드래그로 시야 조작</div>
+    <div id="agents" role="group" aria-label="요원">
+      <button class="agent" data-agent="bolt" aria-pressed="true"><span class="icon">⚡</span><b>볼트</b>
+        <span class="skill"><strong>대시</strong><br>순간적으로 이동 속도가 3배 증가합니다 (0.4초)</span></button>
+      <button class="agent" data-agent="guardian" aria-pressed="false"><span class="icon">🛡</span><b>가디언</b>
+        <span class="skill"><strong>회복막</strong><br>체력을 40 회복하고 1초간 피해를 막습니다</span></button>
+    </div>
+    <button id="start" class="go">작전 시작</button>
+  </div>
+
+  <div id="result" class="overlay" hidden>
+    <div class="title">작전 실패</div>
+    <div class="line" id="finalRound"></div>
+    <div class="line" id="finalKills"></div>
+    <button id="restart" class="go">다시 시작</button>
+  </div>
+</div>
+<script src="assets/tactical-strike.js"></script>
+</body>
+</html>
